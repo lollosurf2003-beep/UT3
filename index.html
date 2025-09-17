@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Modulo Dark Glass</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: url("https://i.imgur.com/cBZCE0L.jpeg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+  }
+
+  .overlay {
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    z-index:1;
+  }
+
+  .container {
+    position: relative;
+    z-index:2;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(17,17,17,0.7);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+
+  h1, h2 { color: #fff; margin-bottom: 20px; }
+  label { display: block; margin-top: 15px; font-weight: bold; }
+
+  input[type=text], input[type=email], textarea, select {
+    width: 100%;
+    margin: 5px 0 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(34,34,34,0.7);
+    color: #fff;
+    transition: all 0.2s ease;
+  }
+
+  input[type=text]:focus, input[type=email]:focus, textarea:focus, select:focus {
+    outline: none;
+    background: rgba(50,50,50,0.8);
+    box-shadow: 0 0 5px #0d6efd;
+  }
+
+  input[type=radio], input[type=checkbox] { margin-right: 10px; }
+
+  .option-group { margin-left: 20px; }
+
+  button {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .status {
+    margin-top: 15px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <h1>Modulo Dark Glass</h1>
+    <h2>Compila le domande</h2>
+    <form id="darkForm">
+      <!-- Campo Testo -->
+      <label>Nome:</label>
+      <input type="text" name="nome" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <!-- Scelta Multipla -->
+      <label>Seleziona il tuo colore preferito:</label>
+      <div class="option-group">
+        <input type="radio" name="colore" value="Rosso" required> Rosso<br>
+        <input type="radio" name="colore" value="Blu"> Blu<br>
+        <input type="radio" name="colore" value="Verde"> Verde
+      </div>
+
+      <!-- Checkbox -->
+      <label>Seleziona le tue passioni:</label>
+      <div class="option-group">
+        <input type="checkbox" name="passioni" value="Sport"> Sport<br>
+        <input type="checkbox" name="passioni" value="Musica"> Musica<br>
+        <input type="checkbox" name="passioni" value="Arte"> Arte
+      </div>
+
+      <!-- Dropdown -->
+      <label>Seleziona il tuo paese:</label>
+      <select name="paese" required>
+        <option value="">--Seleziona--</option>
+        <option value="Italia">Italia</option>
+        <option value="Spagna">Spagna</option>
+        <option value="Francia">Francia</option>
+      </select>
+
+      <!-- Textarea -->
+      <label>Messaggio:</label>
+      <textarea name="messaggio" rows="4" required></textarea>
+
+      <button type="submit">Invia</button>
+    </form>
+    <p class="status" id="status"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('darkForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(form);
+
+      // Gestione checkbox multiple
+      const passioni = [];
+      form.querySelectorAll('input[name="passioni"]:checked').forEach(cb => {
+        passioni.push(cb.value);
+      });
+      data.set('passioni', passioni.join(', '));
+
+      fetch('https://script.google.com/macros/s/AKfycbw28M0Q_tjkF_XUq9BjxmNMwB90q-Gca8AUbFntRYACJnWoqHi-u80hCgsGEthJEjbf/exec', {
+        method: 'POST',
+        body: data
+      })
+      .then(response => {
+        document.getElementById('status').innerText = "Risposta inviata!";
+        form.reset();
+      })
+      .catch(error => {
+        document.getElementById('status').innerText = "Errore nell'invio.";
+      });
+    });
+  </script>
+</body>
+</html>
